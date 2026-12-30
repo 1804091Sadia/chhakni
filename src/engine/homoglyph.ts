@@ -7,6 +7,7 @@ import type { Finding, Mark } from './types.ts';
 const WORD = /[\p{L}\p{M}]+/gu;
 const LATIN = /\p{Script=Latin}/u;
 const FOREIGN = /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}]/u;
+const SENSITIVE = /^(?:ignore|instructions?|system|prompt|password|admin|paypal|apple|google|microsoft|amazon|facebook|whatsapp|login|verify|account|bank|bkash|nagad|rocket|secure|support|openai|chatgpt|claude|gemini)$/;
 const FOREIGN_G = /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}]/gu;
 
 function isStyled(cp: number): boolean {
@@ -44,8 +45,9 @@ export function analyzeHomoglyphs(text: string): HomoglyphReport {
     const w = m[0];
     if (!FOREIGN.test(w)) continue;
     const mixed = LATIN.test(w);
-    const allLookalike = [...w.toLowerCase()].every((c) => CONFUSABLE[c] !== undefined);
-    if (!mixed && !(latinText && allLookalike && w.length >= 3)) continue;
+    const folded = [...w.toLowerCase()].map((c) => CONFUSABLE[c] ?? '?').join('');
+    // A whole word in Cyrillic is normal (language names, quotes); only flag it when it imitates a sensitive Latin word.
+    if (!mixed && !(latinText && SENSITIVE.test(folded))) continue;
     count++;
     if (words.length < 4) words.push(w);
     const base = m.index ?? 0;

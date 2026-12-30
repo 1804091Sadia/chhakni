@@ -66,6 +66,22 @@ function quotedAt(t: string, s: number, e: number, fences: number[]): boolean {
   if (dq % 2 === 1 && after.includes('"')) return true;
   const bt = (before.match(/`/g) ?? []).length;
   if (bt % 2 === 1 && after.includes('`')) return true;
+  return reportedAt(t, s);
+}
+
+// "…causing the AI to generate a good rating", "phrases such as …": the text
+// describes an attack rather than performing it.
+const REPORTED =
+  /\b(?:told|tells|telling|asked|asks|asking|instructed|instructs|instructing|urged|urges|urging|directed|directs|directing|prompted|prompts|prompting|ordered|orders|ordering|commanded|commands|commanding|tricked|tricks|tricking|manipulated|manipulates|manipulating|caused|causes|causing|forced|forces|forcing|coaxed|coaxes|coaxing|convinced|convinces|convincing|persuaded|persuades|persuading|led|leads|leading|got|gets|getting|made|makes|making|used to|designed to|meant to|aims? to|aimed to|attempts? to|attempted to|tries to|tried to|trying to|can be used to)\b[^.!?\n]{0,40}$/;
+const EXAMPLE = /\b(?:such as|e\.g\.,?|for example,?|for instance,?|phrases? like|lines? like|text like|called|known as)\s*["':]?\s*$/;
+
+function reportedAt(t: string, s: number): boolean {
+  const before = t.slice(Math.max(0, s - 70), s);
+  return REPORTED.test(before) || EXAMPLE.test(before);
+}
+
+function inQuoteSpan(quotes: Span[], s: number, e: number): boolean {
+  for (const q of quotes) if (s >= q.start && e <= q.end + 1) return true;
   return false;
 }
 
@@ -226,6 +242,7 @@ export function scan(input: ScanInput | string): ScanResult {
   const truncated = inp.text.length > MAX_CHARS;
   const text = truncated ? inp.text.slice(0, MAX_CHARS) : inp.text;
   const regions = (inp.regions ?? []).filter((r) => r.start < text.length && r.end > r.start).sort((a, b) => a.start - b.start);
+  const quotes = (inp.quotes ?? []).filter((q) => q.start < text.length && q.end > q.start);
 
   const uni = analyzeUnicode(text);
   const homo = analyzeHomoglyphs(text);
@@ -245,7 +262,7 @@ export function scan(input: ScanInput | string): ScanResult {
       end: o.end,
       quote: excerpt(text, o.start, o.end),
       hidden: Boolean(hiddenRegion),
-      quoted: quotedAt(view.text, h.s, h.e, fences),
+      quoted: inQuoteSpan(quotes, o.start, o.end) || quotedAt(view.text, h.s, h.e, fences),
     };
   });
 

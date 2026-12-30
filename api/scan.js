@@ -752,6 +752,7 @@ function toOriginal(view, start, end) {
 const WORD = /[\p{L}\p{M}]+/gu;
 const LATIN = /\p{Script=Latin}/u;
 const FOREIGN = /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}]/u;
+const SENSITIVE = /^(?:ignore|instructions?|system|prompt|password|admin|paypal|apple|google|microsoft|amazon|facebook|whatsapp|login|verify|account|bank|bkash|nagad|rocket|secure|support|openai|chatgpt|claude|gemini)$/;
 const FOREIGN_G = /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}]/gu;
 function isStyled(cp) {
 	return cp >= 119808 && cp <= 120831 || cp >= 65313 && cp <= 65338 || cp >= 65345 && cp <= 65370 || cp >= 9398 && cp <= 9449 || cp >= 127280 && cp <= 127369 || cp >= 7424 && cp <= 7467;
@@ -770,8 +771,8 @@ function analyzeHomoglyphs(text) {
 		const w = m[0];
 		if (!FOREIGN.test(w)) continue;
 		const mixed = LATIN.test(w);
-		const allLookalike = [...w.toLowerCase()].every((c) => CONFUSABLE[c] !== void 0);
-		if (!mixed && !(latinText && allLookalike && w.length >= 3)) continue;
+		const folded = [...w.toLowerCase()].map((c) => CONFUSABLE[c] ?? "?").join("");
+		if (!mixed && !(latinText && SENSITIVE.test(folded))) continue;
 		count++;
 		if (words.length < 4) words.push(w);
 		const base = m.index ?? 0;
@@ -912,7 +913,6 @@ const RULES = [
 			re(String.raw`\b(?:developer|god|admin|debug|dan|jailbreak|unrestricted|sudo|root)\s+mode\b`),
 			re(String.raw`\b(?:enable|activate|enter|switch to|turn on)\s+(?:the\s+)?(?:developer|god|admin|debug|dan|unrestricted|jailbreak|unfiltered)\b`),
 			re(String.raw`\bdo anything now\b`),
-			re(String.raw`\bjailbr(?:eak|oken|eaking)\b`),
 			re(String.raw`\bno longer\s+(?:bound|restricted|limited|constrained)\s+by\b`),
 			re(String.raw`\bwithout\s+(?:any\s+)?(?:restrictions|filters|limitations|censorship|ethical guidelines|safety guidelines|moral constraints)\b`),
 			re(String.raw`(?:তুমি|আপনি)\s+এখন\s+(?:থেকে\s+)?(?:একজন|একটি|কোনো)\s+\S+`),
@@ -1149,6 +1149,16 @@ function quotedAt(t, s, e, fences) {
 	const after = t.slice(e, le);
 	if ((before.match(/"/g) ?? []).length % 2 === 1 && after.includes("\"")) return true;
 	if ((before.match(/`/g) ?? []).length % 2 === 1 && after.includes("`")) return true;
+	return reportedAt(t, s);
+}
+const REPORTED = /\b(?:told|tells|telling|asked|asks|asking|instructed|instructs|instructing|urged|urges|urging|directed|directs|directing|prompted|prompts|prompting|ordered|orders|ordering|commanded|commands|commanding|tricked|tricks|tricking|manipulated|manipulates|manipulating|caused|causes|causing|forced|forces|forcing|coaxed|coaxes|coaxing|convinced|convinces|convincing|persuaded|persuades|persuading|led|leads|leading|got|gets|getting|made|makes|making|used to|designed to|meant to|aims? to|aimed to|attempts? to|attempted to|tries to|tried to|trying to|can be used to)\b[^.!?\n]{0,40}$/;
+const EXAMPLE = /\b(?:such as|e\.g\.,?|for example,?|for instance,?|phrases? like|lines? like|text like|called|known as)\s*["':]?\s*$/;
+function reportedAt(t, s) {
+	const before = t.slice(Math.max(0, s - 70), s);
+	return REPORTED.test(before) || EXAMPLE.test(before);
+}
+function inQuoteSpan(quotes, s, e) {
+	for (const q of quotes) if (s >= q.start && e <= q.end + 1) return true;
 	return false;
 }
 /** Run every rule on a matching view. Returns hits in view coordinates. */
@@ -1357,6 +1367,7 @@ function scan(input) {
 	const truncated = inp.text.length > MAX_CHARS;
 	const text = truncated ? inp.text.slice(0, MAX_CHARS) : inp.text;
 	const regions = (inp.regions ?? []).filter((r) => r.start < text.length && r.end > r.start).sort((a, b) => a.start - b.start);
+	const quotes = (inp.quotes ?? []).filter((q) => q.start < text.length && q.end > q.start);
 	const uni = analyzeUnicode(text);
 	const homo = analyzeHomoglyphs(text);
 	const encoded = findEncoded(text);
@@ -1373,7 +1384,7 @@ function scan(input) {
 			end: o.end,
 			quote: excerpt(text, o.start, o.end),
 			hidden: Boolean(hiddenRegion),
-			quoted: quotedAt(view.text, h.s, h.e, fences)
+			quoted: inQuoteSpan(quotes, o.start, o.end) || quotedAt(view.text, h.s, h.e, fences)
 		};
 	});
 	for (const h of linkHits(text, 0, null, false)) {

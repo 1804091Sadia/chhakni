@@ -6,6 +6,7 @@ import type { Region, Source } from '../engine/types.ts';
 export interface Prepared {
   text: string;
   regions: Region[];
+  quotes?: { start: number; end: number }[];
   source: Source;
   /** Short description, e.g. a file name, page title or URL. */
   label?: string;
@@ -20,7 +21,7 @@ const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? '').r
 export async function fromHtml(html: string, label?: string, css: string[] = []): Promise<Prepared> {
   const { analyzeHtml } = await import('./html.ts');
   const r = await analyzeHtml(html, css);
-  return { text: r.text, regions: r.regions, source: 'html', label: label ?? r.title };
+  return { text: r.text, regions: r.regions, quotes: r.quotes, source: 'html', label: label ?? r.title };
 }
 
 export async function fromPdf(data: ArrayBuffer, label: string, onProgress?: Progress): Promise<Prepared> {

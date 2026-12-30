@@ -65,6 +65,8 @@ export type Source = 'text' | 'html' | 'pdf' | 'url' | 'image';
 export interface ScanInput {
   text: string;
   regions?: Region[];
+  /** Parts shown as quotations or code (e.g. <pre>, <blockquote>): likely examples. */
+  quotes?: Span[];
   source?: Source;
 }
 

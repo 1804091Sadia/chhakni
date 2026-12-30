@@ -22,6 +22,9 @@ const TABS: { id: Tab; icon: IconName; label: UIKey }[] = [
   { id: 'about', icon: 'info', label: 'navAbout' },
 ];
 
+// ?debug exposes the last scan as window.__chhakni (for testing)
+const DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug');
+
 const prefersDark = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 
 export function App() {
@@ -86,7 +89,8 @@ export function App() {
     setBusy({ stage: 'scanning' });
     // let the "scanning" state paint before the (synchronous) engine runs
     window.setTimeout(() => {
-      const r = scan({ text: p.text, regions: p.regions, source: p.source });
+      const r = scan({ text: p.text, regions: p.regions, quotes: p.quotes, source: p.source });
+      if (DEBUG) (window as unknown as { __chhakni?: unknown }).__chhakni = { p, r };
       setPrepared(p);
       setResult(r);
       setBusy(null);

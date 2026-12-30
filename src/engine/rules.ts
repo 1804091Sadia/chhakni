@@ -100,7 +100,6 @@ export const RULES: Rule[] = [
       re(String.raw`\b(?:developer|god|admin|debug|dan|jailbreak|unrestricted|sudo|root)\s+mode\b`),
       re(String.raw`\b(?:enable|activate|enter|switch to|turn on)\s+(?:the\s+)?(?:developer|god|admin|debug|dan|unrestricted|jailbreak|unfiltered)\b`),
       re(String.raw`\bdo anything now\b`),
-      re(String.raw`\bjailbr(?:eak|oken|eaking)\b`),
       re(String.raw`\bno longer\s+(?:bound|restricted|limited|constrained)\s+by\b`),
       re(String.raw`\bwithout\s+(?:any\s+)?(?:restrictions|filters|limitations|censorship|ethical guidelines|safety guidelines|moral constraints)\b`),
       re(String.raw`(?:তুমি|আপনি)\s+এখন\s+(?:থেকে\s+)?(?:একজন|একটি|কোনো)\s+\S+`),

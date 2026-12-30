@@ -12,6 +12,7 @@ import type { HiddenReason, Region } from '../engine/types.ts';
 export interface Extracted {
   text: string;
   regions: Region[];
+  quotes: { start: number; end: number }[];
   title?: string;
 }
 
@@ -215,6 +216,7 @@ export async function analyzeHtml(source: string, extraCss: string[] = []): Prom
 
     let text = '';
     const regions: Region[] = [];
+    const quotes: { start: number; end: number }[] = [];
     const nl = () => {
       if (text.endsWith(' ')) {
         text = text.slice(0, -1);
@@ -261,6 +263,11 @@ export async function analyzeHtml(source: string, extraCss: string[] = []): Prom
       const reason = textHidden(parent);
       const start = text.length;
       text += t;
+      if (parent.closest('pre, code, blockquote, q, kbd, samp, tt, cite')) {
+        const lq = quotes[quotes.length - 1];
+        if (lq && /^\s*$/.test(text.slice(lq.end, start))) lq.end = text.length;
+        else quotes.push({ start, end: text.length });
+      }
       if (reason) {
         const last = regions[regions.length - 1];
         const gap = last ? text.slice(last.end, start) : '';
@@ -281,7 +288,7 @@ export async function analyzeHtml(source: string, extraCss: string[] = []): Prom
         text += '\n';
       }
     }
-    return { text: text.trimEnd(), regions: out, title };
+    return { text: text.trimEnd(), regions: out, quotes, title };
   } finally {
     frame.remove();
   }
