@@ -1,0 +1,137 @@
+{
+  "dir": "F:/Project/Chhakni",
+  "slug": "chhakni",
+  "name_en": "Chhakni",
+  "name_bn": "ছাঁকনি",
+  "package": "com.sadianova.chhakni",
+  "description": "Chhakni (ছাঁকনি) — check text, web pages and PDFs for hidden prompt-injection tricks before you give them to ChatGPT or an AI agent. Free, private, in Bangla and English.",
+  "share_label_en": "Scan with Chhakni",
+  "share_label_bn": "ছাঁকনি দিয়ে যাচাই",
+  "share_mimes": [
+    "text/plain",
+    "text/html",
+    "application/pdf",
+    "image/*"
+  ],
+  "permissions": [],
+  "functions": [
+    "scan.ts",
+    "fetch.ts"
+  ],
+  "deps": {
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  },
+  "bg_light": "#F6F5FB",
+  "bg_dark": "#0F0D1A",
+  "brand": "#6A3FD8",
+  "brand_dark": "#3F1FA0",
+  "brand_light": "#8A63F0",
+  "gradient": [
+    "#8A63F0",
+    "#3F1FA0"
+  ],
+  "theme_color": "#6A3FD8",
+  "light": {
+    "bg": "#F6F5FB",
+    "surface": "#FFFFFF",
+    "surface-2": "#F0EEF8",
+    "border": "#E1DDF0",
+    "text": "#17142B",
+    "muted": "#5D5878",
+    "faint": "#8E89A6",
+    "brand": "#6A3FD8",
+    "brand-strong": "#5330B8",
+    "brand-soft": "#EEE8FD",
+    "on-brand": "#FFFFFF",
+    "ok": "#0E8A5F",
+    "ok-soft": "#E3F4EC",
+    "ok-border": "#B4DCC7",
+    "warn": "#B45F06",
+    "warn-soft": "#FFF2E0",
+    "warn-border": "#F2D2A9",
+    "danger": "#C62833",
+    "danger-soft": "#FDECEE",
+    "danger-border": "#F3C0C4",
+    "accent": "#C77C00",
+    "accent-soft": "#FFF5DC",
+    "mark": "rgba(229, 148, 0, 0.22)",
+    "mark-danger": "rgba(198, 40, 51, 0.15)",
+    "mark-warn": "rgba(180, 95, 6, 0.16)",
+    "code-bg": "#F3F1FA"
+  },
+  "dark": {
+    "bg": "#0F0D1A",
+    "surface": "#171426",
+    "surface-2": "#1E1A31",
+    "border": "#2C2745",
+    "text": "#E9E6F5",
+    "muted": "#A9A3C4",
+    "faint": "#77718F",
+    "brand": "#A68BFF",
+    "brand-strong": "#C2B0FF",
+    "brand-soft": "#261F45",
+    "on-brand": "#120D24",
+    "ok": "#3CCB92",
+    "ok-soft": "#10291F",
+    "ok-border": "#1F4A39",
+    "warn": "#FFAE5C",
+    "warn-soft": "#2C1F10",
+    "warn-border": "#5A3B19",
+    "danger": "#FF6B75",
+    "danger-soft": "#2D1517",
+    "danger-border": "#5B252A",
+    "accent": "#FFC24D",
+    "accent-soft": "#2B2310",
+    "mark": "rgba(255, 194, 77, 0.22)",
+    "mark-danger": "rgba(255, 107, 117, 0.22)",
+    "mark-warn": "rgba(255, 174, 92, 0.2)",
+    "code-bg": "#141122"
+  },
+  "logo": [
+    {
+      "d": "M26.00 7.00a19.0 19.0 0 1 1 0 38.0a19.0 19.0 0 1 1 0 -38.0z",
+      "web": "gradient",
+      "icon": "#FFFFFF",
+      "splash": "#6A3FD8"
+    },
+    {
+      "d": "M40.55 35.45L59.05 53.95A3.6 3.6 0 0 1 53.95 59.05L35.45 40.55z",
+      "web": "#3F1FA0",
+      "icon": "#FFFFFF",
+      "splash": "#6A3FD8"
+    },
+    {
+      "d": "M12.00 23.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM19.00 16.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM19.00 23.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM19.00 30.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM26.00 9.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM26.00 16.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM26.00 23.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM26.00 30.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM26.00 37.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM33.00 16.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM33.00 23.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM33.00 30.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6zM40.00 23.70a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 1 1 0 -4.6z",
+      "web": "#FFFFFF",
+      "icon": "#6A3FD8",
+      "splash": "#FFFFFF",
+      "mono": false
+    }
+  ],
+  "og": {
+    "title": "ছাঁকনি",
+    "subtitle": "Chhakni",
+    "lines": [
+      "এআই-কে দেওয়ার আগে ছেঁকে নিন",
+      "Finds hidden prompt injections in text, web pages &amp; PDFs"
+    ],
+    "pills": [
+      "Private · Free",
+      "বাংলা + English"
+    ]
+  },
+  "topics": [
+    "prompt-injection",
+    "ai-security",
+    "llm-security",
+    "bangla",
+    "unicode",
+    "pdf",
+    "react",
+    "vite",
+    "capacitor",
+    "pwa"
+  ],
+  "homepage": "https://chhakni.vercel.app"
+}

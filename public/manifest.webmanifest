@@ -1,0 +1,30 @@
+{
+  "name": "Chhakni (ছাঁকনি): prompt-injection checker",
+  "short_name": "Chhakni",
+  "description": "Check text, web pages and PDFs for hidden prompt-injection tricks before an AI reads them. Private, in Bangla and English.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5FB",
+  "theme_color": "#6A3FD8",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["security", "utilities", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "shortcuts": [
+    { "name": "How AI gets tricked", "short_name": "Learn", "url": "/?tab=learn", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Free scan API", "short_name": "API", "url": "/?tab=api", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
